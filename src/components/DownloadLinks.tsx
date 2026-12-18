@@ -8,16 +8,16 @@ export function DownloadLinks({ compact = false }: { compact?: boolean }) {
           key={key}
           href={doc.href}
           download={doc.filename}
-          className="document-link"
+          className={compact ? undefined : 'document-link'}
         >
-          <span className="document-icon" aria-hidden="true">
-            ↓
-          </span>
-          <span>
-            <strong>{doc.label}</strong>
-            {!compact && <small>{doc.detail}</small>}
-          </span>
-          <span className="document-format">PDF</span>
+          {compact ? (
+            doc.label
+          ) : (
+            <>
+              <strong>{doc.label}</strong>
+              <small>{doc.detail}</small>
+            </>
+          )}
         </a>
       ))}
     </div>

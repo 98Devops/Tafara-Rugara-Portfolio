@@ -37,6 +37,10 @@ const projects = [
   ),
   ...automationSystems.supporting.map(toProject),
 ];
+// Cards show one line; the full description stays inside the build details.
+function firstSentence(text: string) {
+  return text.match(/^.*?\.(?=\s|$)/)?.[0] ?? text;
+}
 const filters: { id: 'all' | ProjectCategory; name: string }[] = [
   { id: 'all', name: 'All work' },
   { id: 'webapp', name: 'Applications' },
@@ -44,16 +48,6 @@ const filters: { id: 'all' | ProjectCategory; name: string }[] = [
   { id: 'website', name: 'Websites' },
   { id: 'platform', name: 'Cloud & APIs' },
 ];
-const statuses: Record<string, string> = {
-  munda: 'LIVE PRODUCT',
-  'trevis-property-management': 'LIVE CLIENT SYSTEM',
-  'delivery-health-ai': 'CLIENT PILOT',
-  runproduce: 'PRELAUNCH',
-  synapse: 'INDEPENDENT PROJECT',
-  iats: 'INDEPENDENT PRODUCT',
-  'ops-engine': 'HOMELAB PROJECT',
-  'telegram-ai-bot': 'PROTOTYPE',
-};
 export default function ProjectsPage() {
   const [filter, setFilter] = useState<'all' | ProjectCategory>('all');
   const visible = projects.filter(
@@ -62,27 +56,11 @@ export default function ProjectsPage() {
   return (
     <main className="cinematic-home inner-page">
       <PageIntro
-        number="03"
-        label="SELECTED WORK"
+        label="Selected work"
         title="Built for a reason."
         emphasis="Made to be used."
         description="Client systems, independent products and engineering experiments. The common thread: a real problem and a thoughtful way to solve it."
-      >
-        <div className="project-index">
-          <span>THE WORK, IN CONTEXT</span>
-          <strong>
-            Software.
-            <br />
-            Automation.
-            <br />
-            Infrastructure.
-          </strong>
-          <p>
-            Explore the problem, the build and the decisions behind each
-            project.
-          </p>
-        </div>
-      </PageIntro>
+      />
       <section
         className="wrap project-collection"
         aria-label="Project portfolio"
@@ -100,49 +78,31 @@ export default function ProjectsPage() {
               onClick={() => setFilter(item.id)}
             >
               {item.name}
-              <span>
-                {
-                  projects.filter(
-                    p => item.id === 'all' || p.category === item.id
-                  ).length
-                }
-              </span>
             </button>
           ))}
         </div>
-        <p className="collection-count" aria-live="polite">
+        <p className="sr-only" aria-live="polite">
           {visible.length} projects ·{' '}
           {filters.find(item => item.id === filter)?.name}
         </p>
         <div className="work-grid">
-          {visible.map((project, index) => (
-            <article
-              key={project.id}
-              id={project.id}
-              className="work-item reveal"
-            >
+          {visible.map(project => (
+            <article key={project.id} id={project.id} className="work-item">
               <ProjectMedia
                 id={project.id}
                 category={project.category}
                 title={project.title}
               />
               <div className="work-item-content">
-                <p className="cinema-eyebrow">
-                  {String(index + 1).padStart(2, '0')} /{' '}
-                  {statuses[project.id] || project.category?.toUpperCase()}
-                </p>
                 <h2>{project.title}</h2>
-                <p>{project.description}</p>
-                <div className="project-tags">
-                  {project.technologies.slice(0, 5).map(tech => (
-                    <span key={tech}>{tech}</span>
-                  ))}
-                </div>
+                <p>{firstSentence(project.description)}</p>
                 <details className="case-details">
-                  <summary>
-                    Inside the build <span aria-hidden="true">+</span>
-                  </summary>
+                  <summary className="text-link">Inside the build</summary>
                   <div>
+                    {project.description !==
+                      firstSentence(project.description) && (
+                      <p>{project.description}</p>
+                    )}
                     {project.problem && (
                       <>
                         <h3>The problem</h3>
@@ -168,49 +128,49 @@ export default function ProjectsPage() {
                         ))}
                       </ul>
                     )}
+                    <p>{project.technologies.slice(0, 5).join(', ')}</p>
+                    <div className="work-links">
+                      {project.demoUrl && (
+                        <a
+                          href={project.demoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {project.demoUrl.includes('youtube')
+                            ? 'Watch demo'
+                            : 'Visit project'}
+                        </a>
+                      )}
+                      {project.githubUrl && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Source code
+                        </a>
+                      )}
+                      {project.documentationUrl && (
+                        <a
+                          href={project.documentationUrl}
+                          download="Delivery-Health-Documentation.pdf"
+                        >
+                          Documentation
+                        </a>
+                      )}
+                      {!project.demoUrl && !project.githubUrl && (
+                        <a
+                          href={
+                            'mailto:tfrsuperfx@gmail.com?subject=' +
+                            encodeURIComponent('Tell me about ' + project.title)
+                          }
+                        >
+                          Ask for a walkthrough
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </details>
-                <div className="work-links">
-                  {project.demoUrl && (
-                    <a
-                      href={project.demoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {project.demoUrl.includes('youtube')
-                        ? 'Watch demo'
-                        : 'Visit project'}{' '}
-                      ↗
-                    </a>
-                  )}
-                  {project.githubUrl && (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Source code ↗
-                    </a>
-                  )}
-                  {project.documentationUrl && (
-                    <a
-                      href={project.documentationUrl}
-                      download="Delivery-Health-Documentation.pdf"
-                    >
-                      Documentation ↓
-                    </a>
-                  )}
-                  {!project.demoUrl && !project.githubUrl && (
-                    <a
-                      href={
-                        'mailto:tfrsuperfx@gmail.com?subject=' +
-                        encodeURIComponent('Tell me about ' + project.title)
-                      }
-                    >
-                      Ask for a walkthrough ↗
-                    </a>
-                  )}
-                </div>
               </div>
             </article>
           ))}

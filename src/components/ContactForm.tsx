@@ -72,7 +72,7 @@ export default function ContactForm({
       onSubmit={submit}
     >
       <div className="form-intro">
-        <span className="cinema-eyebrow">01 / TELL ME ABOUT IT</span>
+        <p className="cinema-eyebrow">Tell me about it</p>
         <h2>Start with the problem.</h2>
         <p>
           A role, a project or a process that needs fixing. A little context
@@ -132,8 +132,7 @@ export default function ContactForm({
         )}
       </div>
       <button type="submit" className="btn-solid" disabled={busy}>
-        {busy ? 'Preparing…' : 'Prepare message'}{' '}
-        <span aria-hidden="true">→</span>
+        {busy ? 'Preparing…' : 'Prepare message'}
       </button>
       <p className="form-help">
         You’ll review and send your message in WhatsApp or your email app.
@@ -151,7 +150,7 @@ export default function ContactForm({
               target="_blank"
               rel="noopener noreferrer"
             >
-              Open WhatsApp ↗
+              Open WhatsApp
             </a>
             <a
               href={
@@ -163,7 +162,7 @@ export default function ContactForm({
                 encodeURIComponent(text)
               }
             >
-              Open email draft ↗
+              Open email draft
             </a>
           </div>
         </div>

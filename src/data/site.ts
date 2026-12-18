@@ -21,8 +21,5 @@ export const documents = {
   },
 };
 
-export const availability = {
-  short: 'HARARE, ZIMBABWE & SOUTH AFRICA · UTC+2',
-  description:
-    'Available in Harare, Zimbabwe and South Africa. Open to remote roles, contracts and project collaborations.',
-};
+export const availability =
+  'Open to opportunities in Harare, Zimbabwe and South Africa (UTC+2), including remote roles, contracts and project collaborations.';

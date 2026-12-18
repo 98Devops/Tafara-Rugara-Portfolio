@@ -7,19 +7,14 @@ export default function Contact() {
   return (
     <main className="cinematic-home inner-page">
       <PageIntro
-        number="05"
-        label="LET’S CONNECT"
+        label="Let’s connect"
         title="Good systems start"
         emphasis="with a conversation."
         description="Have a workflow to simplify, a product to build or a role that fits? Tell me what you have in mind."
       >
-        <div className="contact-intro">
-          <p>Open to opportunities</p>
-          <span>HARARE, ZIMBABWE & SOUTH AFRICA · UTC+2</span>
-          <a href="#book">
-            Book a discovery call <b>↗</b>
-          </a>
-        </div>
+        <a href="#book" className="text-link">
+          Book a discovery call
+        </a>
       </PageIntro>
       <section className="wrap contact-main">
         <ContactForm />

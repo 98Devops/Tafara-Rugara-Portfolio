@@ -7,12 +7,10 @@ export function ProjectMedia({
   id,
   title,
   category,
-  priority = false,
 }: {
   id: string;
   title: string;
   category?: string;
-  priority?: boolean;
 }) {
   const shots = projectMedia[id];
   const [index, setIndex] = useState(0);
@@ -27,8 +25,7 @@ export function ProjectMedia({
       document.body.style.overflow = previous;
     };
   }, [open]);
-  if (!shots)
-    return <ProjectArtwork id={id} title={title} category={category} />;
+  if (!shots) return <ProjectArtwork id={id} category={category} />;
   const shot = shots[index];
   function expand() {
     dialog.current?.showModal();
@@ -39,58 +36,21 @@ export function ProjectMedia({
     setOpen(false);
   }
   return (
-    <div className={'project-media media-' + id}>
-      <div className="media-masthead">
-        <span>{shot.label}</span>
-        <span>ACTUAL PROJECT ↗</span>
-      </div>
+    <div className="project-media">
       <button
         type="button"
         className="media-expand"
         onClick={expand}
         aria-label={'View ' + title + ' screenshot'}
       >
-        <span className="browser-chrome" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-          <span>{title.split(' — ')[0]}</span>
-          <b>↗</b>
-        </span>
-        <span className="media-image">
-          <Image
-            src={shot.src}
-            width={1600}
-            height={800}
-            alt={shot.alt}
-            priority={priority}
-            sizes="(max-width: 760px) 92vw, 60vw"
-          />
-          <span className="media-zoom" aria-hidden="true">
-            View interface ↗
-          </span>
-        </span>
+        <Image
+          src={shots[0].src}
+          width={1600}
+          height={800}
+          alt={shots[0].alt}
+          sizes="(max-width: 760px) 92vw, 60vw"
+        />
       </button>
-      <div className="media-caption">
-        <span>PROJECT SCREENSHOT</span>
-        {shots.length > 1 ? (
-          <div aria-label={title + ' screenshots'}>
-            {shots.map((item, i) => (
-              <button
-                key={item.src}
-                type="button"
-                aria-label={'Show ' + item.label}
-                aria-pressed={i === index}
-                onClick={() => setIndex(i)}
-              >
-                {String(i + 1).padStart(2, '0')}
-              </button>
-            ))}
-          </div>
-        ) : (
-          <span>BUILT BY TAFARA</span>
-        )}
-      </div>
       <dialog
         ref={dialog}
         className="screenshot-dialog"
@@ -101,12 +61,9 @@ export function ProjectMedia({
         }}
       >
         <div className="screenshot-dialog-head">
-          <div>
-            <h2 id={label}>{title}</h2>
-            <p>{shot.label} · project screenshot</p>
-          </div>
+          <h2 id={label}>{title}</h2>
           <button type="button" onClick={close} aria-label="Close screenshot">
-            Close <span aria-hidden="true">×</span>
+            Close
           </button>
         </div>
         {open && (

@@ -7,17 +7,18 @@ import { ClientPerformanceInit } from '@/components/ClientPerformanceInit';
 import { Navigation } from '@/components/Navigation';
 import { PerformanceMonitor } from '@/components/PerformanceMonitor';
 import Footer from '@/components/Footer';
-import { MotionPreferences } from '@/components/MotionPreferences';
+import { useSectionReveal } from '@/utils/useSectionReveal';
 
 export default function ClientShell({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  useSectionReveal();
   return (
     <ErrorBoundary>
       <ThemeProvider>
-        <MotionPreferences>
+        <div className="site-frame">
           <ClientPerformanceInit />
           <a href="#portfolio-content" className="skip-link">
             Skip to content
@@ -28,7 +29,7 @@ export default function ClientShell({
           </div>
           <Footer />
           <PerformanceMonitor />
-        </MotionPreferences>
+        </div>
       </ThemeProvider>
     </ErrorBoundary>
   );

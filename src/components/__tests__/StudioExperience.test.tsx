@@ -1,16 +1,13 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ThemeProvider, ThemeToggle } from '../ThemeProvider';
 import { HeroExperience } from '../HeroExperience';
-import { MotionPreferences, MotionToggle } from '../MotionPreferences';
 import { ProjectMedia } from '../ProjectMedia';
 import { WorkShowcase } from '../WorkShowcase';
 
 afterEach(() => {
   localStorage.clear();
   delete document.documentElement.dataset.theme;
-  jest.useRealTimers();
-  jest.restoreAllMocks();
 });
 describe('Studio themes and project media', () => {
   it('restores a saved theme, switches it and keeps the choice after remount', async () => {
@@ -36,81 +33,29 @@ describe('Studio themes and project media', () => {
       screen.getByRole('button', { name: 'Switch to dark theme' })
     ).toBeVisible();
   });
-  it('advances the engineering sequence and freezes it when motion is paused', () => {
-    jest.useFakeTimers();
-    render(
-      <MotionPreferences>
-        <HeroExperience />
-        <MotionToggle />
-      </MotionPreferences>
-    );
-    expect(screen.getByRole('button', { name: '01 Capture' })).toHaveAttribute(
-      'aria-pressed',
-      'true'
-    );
-    act(() => jest.advanceTimersByTime(2600));
-    expect(
-      screen.getByRole('button', { name: '02 Understand' })
-    ).toHaveAttribute('aria-pressed', 'true');
-    fireEvent.click(screen.getByRole('button', { name: /Pause animation/ }));
-    act(() => jest.advanceTimersByTime(10400));
-    expect(
-      screen.getByRole('button', { name: '02 Understand' })
-    ).toHaveAttribute('aria-pressed', 'true');
-  });
-  it('supports manual sequence inspection and resets to capture on discipline change', () => {
+  it('rests on the final step and replays the sequence when the scene changes', () => {
     const view = render(<HeroExperience />);
-    fireEvent.click(screen.getByRole('button', { name: '04 Connect' }));
-    expect(screen.getByRole('button', { name: '04 Connect' })).toHaveAttribute(
-      'aria-pressed',
-      'true'
-    );
+    const steps = screen.getByRole('list');
+    expect(screen.getByText('Connect')).toHaveAttribute('aria-current', 'step');
     view.rerender(<HeroExperience active={2} />);
-    expect(screen.getByRole('button', { name: '01 Commit' })).toHaveAttribute(
-      'aria-pressed',
-      'true'
-    );
+    expect(screen.getByText('Deploy')).toHaveAttribute('aria-current', 'step');
+    // A new list element is what restarts the one-shot CSS animation.
+    expect(screen.getByRole('list')).not.toBe(steps);
+    // The deck brings the active scene's screenshot to the front.
+    const front = view.container.querySelector('[data-depth="0"] img');
+    expect(front?.getAttribute('src')).toContain('litho');
   });
-  it('keeps the sequence still for reduced motion while allowing manual steps', () => {
-    jest.useFakeTimers();
-    const original = window.matchMedia('(prefers-reduced-motion: reduce)');
-    jest.spyOn(window, 'matchMedia').mockImplementation(query => ({
-      ...original,
-      matches: query === '(prefers-reduced-motion: reduce)',
-    }));
-    render(
-      <MotionPreferences>
-        <HeroExperience />
-      </MotionPreferences>
-    );
-    act(() => jest.advanceTimersByTime(10400));
-    expect(screen.getByRole('button', { name: '01 Capture' })).toHaveAttribute(
-      'aria-pressed',
-      'true'
-    );
-    fireEvent.click(screen.getByRole('button', { name: '04 Connect' }));
-    expect(screen.getByRole('button', { name: '04 Connect' })).toHaveAttribute(
-      'aria-pressed',
-      'true'
-    );
-  });
-  it('provides direct access to all six featured builds with real screenshots and honest status', () => {
+  it('shows each featured build as a screenshot, name, description and one link', () => {
     render(<WorkShowcase />);
+    const cards = screen.getAllByRole('article');
+    expect(cards).toHaveLength(6);
+    cards.forEach(card => {
+      expect(within(card).getAllByRole('link')).toHaveLength(1);
+      expect(within(card).getAllByRole('img')).toHaveLength(1);
+    });
     expect(
-      screen.getByRole('link', { name: 'Visit live app ↗' })
-    ).toHaveAttribute('href', 'https://trevis.netlify.app/');
-    expect(screen.getByRole('link', { name: '02 Munda' })).toHaveAttribute(
-      'href',
-      '#featured-munda'
-    );
-    expect(
-      screen.getByRole('link', { name: 'Explore Munda ↗' })
-    ).toHaveAttribute('href', 'https://munda-mvp.netlify.app');
-    expect(screen.getAllByRole('article')).toHaveLength(6);
-    expect(screen.getByText('PRELAUNCH')).toBeVisible();
-    expect(
-      screen.getByRole('link', { name: 'Skip projects ↓' })
-    ).toHaveAttribute('href', '#after-work');
+      screen.getByRole('link', { name: 'Inside the build: Munda' })
+    ).toHaveAttribute('href', '/projects#munda');
     expect(
       decodeURIComponent(
         screen
@@ -121,8 +66,14 @@ describe('Studio themes and project media', () => {
   });
   it('provides both ProAir screenshots without navigating away', async () => {
     render(<ProjectMedia id="proair-zimbabwe" title="ProAir" />);
+    HTMLDialogElement.prototype.showModal = function () {
+      this.open = true;
+    };
     await userEvent.click(
-      screen.getByRole('button', { name: 'Show Contact experience' })
+      screen.getByRole('button', { name: 'View ProAir screenshot' })
+    );
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Contact experience' })
     );
     expect(
       decodeURIComponent(
@@ -131,8 +82,5 @@ describe('Studio themes and project media', () => {
           .getAttribute('src')!
       )
     ).toContain('/images/work/proair-contact.jpg');
-    expect(
-      screen.getByRole('button', { name: 'View ProAir screenshot' })
-    ).toBeVisible();
   });
 });

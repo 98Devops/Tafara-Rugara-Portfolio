@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import { HeroExperience } from './HeroExperience';
 import { WorkShowcase } from './WorkShowcase';
-import { useMotionPreferences } from '@/components/MotionPreferences';
 import { documents, availability } from '@/data/site';
 import Link from 'next/link';
 import { portfolioData, testimonial } from '@/data/portfolio';
@@ -11,31 +10,19 @@ import { portfolioData, testimonial } from '@/data/portfolio';
 const disciplines = [
   {
     name: 'Automation',
-    label: 'From a signal to something useful.',
-    input: 'TRIGGER',
-    core: 'ORCHESTRATE',
-    output: 'ACTION',
-    tools: 'n8n / GoHighLevel / APIs',
+    tools: 'n8n, GoHighLevel, APIs',
     detail:
       'Connect the tools. Validate the data. Give every failure a recovery path.',
   },
   {
     name: 'Applications',
-    label: 'From a workflow to a working product.',
-    input: 'INTERFACE',
-    core: 'BUSINESS LOGIC',
-    output: 'DATABASE',
-    tools: 'React / TypeScript / Supabase',
+    tools: 'React, TypeScript, Supabase',
     detail:
       'Turn real operational problems into clear interfaces and dependable business logic.',
   },
   {
     name: 'Cloud',
-    label: 'From source code to a reliable service.',
-    input: 'COMMIT',
-    core: 'BUILD & DEPLOY',
-    output: 'OBSERVE',
-    tools: 'AWS / Docker / GitHub Actions',
+    tools: 'AWS, Docker, GitHub Actions',
     detail:
       'Make deployment repeatable, infrastructure understandable and recovery practical.',
   },
@@ -60,159 +47,101 @@ const process = [
   },
 ];
 
-function Arrow({ diagonal = false }: { diagonal?: boolean }) {
-  return <span aria-hidden="true">{diagonal ? '↗' : '→'}</span>;
-}
-
 export function CinematicHome() {
   const [active, setActive] = useState(0);
   const [step, setStep] = useState(0);
-  const { paused, toggle } = useMotionPreferences();
   const { personal } = portfolioData;
 
   return (
-    <main
-      id="main-content"
-      className={paused ? 'cinematic-home motion-paused' : 'cinematic-home'}
-    >
+    <main id="main-content" className="cinematic-home">
       <section className="cinema-hero" aria-labelledby="hero-heading">
-        <div className="wrap">
-          <div className="hero-meta">
-            <span>OPEN TO OPPORTUNITIES</span>
-            <span>{availability.short}</span>
-          </div>
-          <div className="cinema-hero-grid">
-            <div className="hero-copy">
-              <p className="cinema-eyebrow rise">
-                TAFARA RUGARA / AI SYSTEMS BUILDER
-              </p>
-              <h1 id="hero-heading" className="rise d1">
-                Built to think.
-                <br />
-                Engineered
-                <br />
-                to <em>work.</em>
-              </h1>
-              <p className="hero-description rise d2">
-                I build AI workflows, business applications and the cloud
-                infrastructure that keeps them running.
-              </p>
-              <div className="hero-actions rise d3">
-                <Link className="btn-solid" href="/projects">
-                  Explore my work <Arrow />
-                </Link>
-                <a
-                  className="cv-link"
-                  href={documents.cv.href}
-                  download={documents.cv.filename}
-                >
-                  Download CV <span aria-hidden="true">↓</span>
-                </a>
-              </div>
-              <div className="hero-socials rise d3">
-                <a
-                  href={personal.socialLinks.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  GitHub <Arrow diagonal />
-                </a>
-                <a
-                  href={personal.socialLinks.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  LinkedIn <Arrow diagonal />
-                </a>
-                <Link href="/contact">
-                  Let’s talk <Arrow diagonal />
-                </Link>
-              </div>
-            </div>
-            <div className="hero-system">
-              <div
-                className="discipline-switch"
-                role="group"
-                aria-label="Explore my disciplines"
+        <div className="wrap cinema-hero-grid">
+          <div className="hero-copy">
+            <h1 id="hero-heading">
+              <span className="rise-line">
+                <span>Built to think.</span>
+              </span>{' '}
+              <span className="rise-line">
+                <span>Engineered</span>
+              </span>{' '}
+              <span className="rise-line">
+                <span>
+                  to <em>work.</em>
+                </span>
+              </span>
+            </h1>
+            <p className="hero-description">
+              I build AI workflows, business applications and the cloud
+              infrastructure that keeps them running.
+            </p>
+            <div className="hero-actions">
+              <Link className="btn-solid" href="/projects">
+                Explore my work
+              </Link>
+              <a
+                className="text-link"
+                href={documents.cv.href}
+                download={documents.cv.filename}
               >
-                {disciplines.map((item, index) => (
-                  <button
-                    key={item.name}
-                    type="button"
-                    aria-pressed={active === index}
-                    onClick={() => setActive(index)}
-                  >
-                    {item.name}
-                  </button>
-                ))}
-              </div>
-              <HeroExperience active={active} />
-              <p className="blueprint-caption" aria-live="polite">
-                {disciplines[active].label}
-              </p>
+                Download CV
+              </a>
             </div>
           </div>
-          <div className="hero-baseline">
-            <span>IDEA → INTERFACE → AUTOMATION → INFRASTRUCTURE</span>
-            <button type="button" onClick={toggle} aria-pressed={paused}>
-              {paused ? 'Resume motion' : 'Pause motion'}{' '}
-              <span aria-hidden="true">{paused ? '▷' : 'Ⅱ'}</span>
-            </button>
-            <a href="#selected-work">SCROLL TO EXPLORE ↓</a>
+          <div className="hero-system">
+            <div
+              className="discipline-switch"
+              role="group"
+              aria-label="Explore my disciplines"
+            >
+              {disciplines.map((item, index) => (
+                <button
+                  key={item.name}
+                  type="button"
+                  aria-pressed={active === index}
+                  onClick={() => setActive(index)}
+                >
+                  {item.name}
+                </button>
+              ))}
+            </div>
+            <HeroExperience active={active} />
           </div>
-        </div>
-      </section>
-      <section className="expertise-strip" aria-label="Areas of expertise">
-        <div className="wrap">
-          <span>THE FULL PICTURE.</span>
-          <p>
-            Intelligent automation <b>✳</b> Useful software <b>✳</b> Reliable
-            infrastructure
-          </p>
         </div>
       </section>
       <WorkShowcase />
-      <section className="capability-section">
-        <div className="wrap">
-          <div className="section-heading">
-            <div>
-              <p className="cinema-eyebrow">02 / WHAT I BRING</p>
-              <h2>
-                Connected thinking.
-                <br />
-                <span>End-to-end execution.</span>
-              </h2>
+      <section className="capability-section wrap reveal">
+        <p className="cinema-eyebrow">What I bring</p>
+        <h2>
+          Connected thinking.
+          <br />
+          End-to-end execution.
+        </h2>
+        <div className="capability-columns">
+          {disciplines.map(item => (
+            <div key={item.name}>
+              <h3>{item.name}</h3>
+              <p>{item.detail}</p>
+              <p className="capability-tools">{item.tools}</p>
             </div>
-            <Link href="/what-i-do" className="text-link">
-              Explore my capabilities <Arrow diagonal />
-            </Link>
-          </div>
-          <div className="capability-columns">
-            {disciplines.map((item, index) => (
-              <div key={item.name}>
-                <span className="capability-number">0{index + 1}</span>
-                <h3>{item.name}</h3>
-                <p>{item.detail}</p>
-                <span className="capability-tools">{item.tools}</span>
-              </div>
-            ))}
-          </div>
+          ))}
         </div>
+        <Link href="/what-i-do" className="text-link">
+          Explore my capabilities
+        </Link>
       </section>
       <section
-        className="process-section wrap"
+        className="process-section wrap reveal"
         aria-labelledby="process-heading"
       >
         <div>
-          <p className="cinema-eyebrow">03 / HOW I WORK</p>
+          <p className="cinema-eyebrow">How I work</p>
           <h2 id="process-heading">
             The details
             <br />
             make it <em>dependable.</em>
           </h2>
-          <p>Good engineering shows up when the happy path ends.</p>
           <Link href="/experience" className="text-link">
-            My experience <Arrow diagonal />
+            My experience
           </Link>
         </div>
         <div className="process-steps">
@@ -230,7 +159,6 @@ export function CinematicHome() {
                   aria-controls={`process-panel-${index}`}
                   onClick={() => setStep(step === index ? -1 : index)}
                 >
-                  <span>0{index + 1}</span>
                   {item.title}
                   <b aria-hidden="true">{step === index ? '−' : '+'}</b>
                 </button>
@@ -243,34 +171,26 @@ export function CinematicHome() {
         </div>
       </section>
       <section className="about-section">
-        <div className="wrap about-grid">
+        <div className="wrap about-grid reveal">
           <div>
-            <p className="cinema-eyebrow">04 / THE PERSON BEHIND THE SYSTEMS</p>
+            <p className="cinema-eyebrow">The person behind the systems</p>
             <h2>
               I’m Taf.
               <br />A builder at heart.
             </h2>
             <p>
-              Available in Harare, Zimbabwe and South Africa. I work across
-              software, automation and cloud infrastructure, connecting the
-              pieces that turn an idea into something people can use.
+              I work across software, automation and cloud infrastructure,
+              connecting the pieces that turn an idea into something people can
+              use.
             </p>
             <p>
               I care about the work after launch: clear documentation, useful
               logs, recoverable failures and software that earns its place in
               someone’s day.
             </p>
-            <a
-              href={documents.cv.href}
-              download={documents.cv.filename}
-              className="text-link"
-            >
-              Download my CV <span aria-hidden="true">↓</span>
-            </a>
           </div>
           <figure className="cinema-quote">
-            <span aria-hidden="true">“</span>
-            <blockquote>{testimonial.quote}</blockquote>
+            <blockquote>“{testimonial.quote}”</blockquote>
             <figcaption>
               <strong>{testimonial.author}</strong>
               <span>
@@ -280,59 +200,61 @@ export function CinematicHome() {
           </figure>
         </div>
       </section>
-      <section className="start-paths wrap" aria-labelledby="paths-heading">
-        <p className="chapter-label">
-          <span>YOUR NEXT STEP</span>
-          <span>A DIRECT ROUTE</span>
-        </p>
+      <section
+        className="start-paths wrap reveal"
+        aria-labelledby="paths-heading"
+      >
+        <p className="cinema-eyebrow">Your next step</p>
         <h2 id="paths-heading">
           Find <em>your way in.</em>
         </h2>
         <div className="path-grid">
           <Link href="/experience">
-            <span>01 / HIRING</span>
             <h3>A builder for your team.</h3>
             <p>Experience, skills and a CV you can take with you.</p>
-            <b>Meet the engineer ↗</b>
+            <span className="text-link">Meet the engineer</span>
           </Link>
           <Link href="/spreadsheet-escape">
-            <span>02 / BUSINESS</span>
             <h3>Your process. Working better.</h3>
             <p>
               Turn scattered records and repeated tasks into useful software.
             </p>
-            <b>Explore the approach ↗</b>
+            <span className="text-link">Explore the approach</span>
           </Link>
           <Link href="/what-i-do">
-            <span>03 / AUTOMATION</span>
             <h3>Connect the moving parts.</h3>
             <p>
               AI workflows, integrations and infrastructure built to work
               together.
             </p>
-            <b>See what I do ↗</b>
+            <span className="text-link">See what I do</span>
           </Link>
         </div>
       </section>
-      <section className="cinema-contact wrap">
-        <p className="cinema-eyebrow">HAVE A CHALLENGE WORTH SOLVING?</p>
+      <section className="cinema-contact wrap reveal">
+        <p className="cinema-eyebrow">Have a challenge worth solving?</p>
         <h2>
-          Let’s build
-          <br />
-          something <em>useful.</em>
+          <span className="rise-line">
+            <span>Let’s build</span>
+          </span>{' '}
+          <span className="rise-line">
+            <span>
+              something <em>useful.</em>
+            </span>
+          </span>
         </h2>
+        <p>{availability}</p>
         <div>
           <Link href="/contact" className="btn-solid">
-            Start a conversation <Arrow diagonal />
+            Start a conversation
           </Link>
-          <a href={`mailto:${personal.socialLinks.email}`}>
-            {personal.socialLinks.email} <Arrow diagonal />
+          <a
+            href={`mailto:${personal.socialLinks.email}`}
+            className="text-link"
+          >
+            {personal.socialLinks.email}
           </a>
         </div>
-        <p>
-          Available in Harare, Zimbabwe and South Africa · Open to remote roles
-          and contracts.
-        </p>
       </section>
     </main>
   );
