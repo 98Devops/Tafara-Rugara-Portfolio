@@ -5,19 +5,18 @@ export default function SpreadsheetEscape() {
   return (
     <main className="cinematic-home inner-page">
       <PageIntro
-        number="06"
-        label="SPREADSHEET ESCAPE"
+        label="Spreadsheet Escape"
         title="Your business grew."
         emphasis="Your spreadsheet didn’t."
         description="When the work starts living across tabs, chat threads and people’s memory, it may be time for a system built around the way your business operates."
       >
         <Link href="/contact#book" className="btn-solid">
-          Map out your workflow ↗
+          Map out your workflow
         </Link>
       </PageIntro>
       <section className="principles-band">
-        <div className="wrap">
-          <p className="cinema-eyebrow">LESS CHASING. MORE CLARITY.</p>
+        <div className="wrap reveal">
+          <p className="cinema-eyebrow">Less chasing. More clarity.</p>
           <h2>
             Give the work
             <br />a proper place to live.
@@ -38,9 +37,9 @@ export default function SpreadsheetEscape() {
           </div>
         </div>
       </section>
-      <section className="wrap escape-proof">
+      <section className="wrap escape-proof reveal">
         <div>
-          <p className="cinema-eyebrow">A REAL EXAMPLE / TREVIS</p>
+          <p className="cinema-eyebrow">A real example</p>
           <h2>
             From scattered records
             <br />
@@ -51,8 +50,11 @@ export default function SpreadsheetEscape() {
             properties. Tenant records, rent tracking, invoicing and reporting
             brought into one application.
           </p>
-          <Link href="/projects#trevis-property-management">
-            Explore the Trevis build ↗
+          <Link
+            href="/projects#trevis-property-management"
+            className="text-link"
+          >
+            Explore the Trevis build
           </Link>
         </div>
         <ProjectMedia
@@ -61,26 +63,25 @@ export default function SpreadsheetEscape() {
           title="Trevis Property Management"
         />
       </section>
-      <section className="wrap escape-steps" aria-label="Engagement process">
+      <section
+        className="wrap escape-steps reveal"
+        aria-label="Engagement process"
+      >
         {[
           [
-            '01',
             'Understand the work',
             'We map the current process, where information gets lost and which parts are worth improving first.',
           ],
           [
-            '02',
             'Build the useful core',
             'Start with a focused workflow, clear access rules and a practical way to bring existing records across.',
           ],
           [
-            '03',
             'Test, hand over, improve',
             'Walk through real scenarios, document the system and agree on the next improvements based on use.',
           ],
-        ].map(([number, title, text]) => (
-          <article key={number}>
-            <p className="cinema-eyebrow">{number} / THE PROCESS</p>
+        ].map(([title, text]) => (
+          <article key={title}>
             <h2>{title}</h2>
             <p>{text}</p>
           </article>

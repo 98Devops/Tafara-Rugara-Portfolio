@@ -25,12 +25,7 @@ export default function GlobalError({
       >
         <div className="flex min-h-screen items-center justify-center p-4">
           <div className="w-full max-w-md text-center">
-            <h1
-              className="mb-4 text-4xl font-bold"
-              style={{ color: '#f18453' }}
-            >
-              System Error
-            </h1>
+            <h1 className="mb-4 text-4xl font-bold">System Error</h1>
             <p className="mb-8 text-gray-300">
               A critical error occurred. Please refresh the page or try again
               later.

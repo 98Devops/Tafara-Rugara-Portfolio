@@ -106,51 +106,34 @@ export function BookingSection() {
       aria-labelledby="booking-title"
     >
       <div className="booking-heading">
-        <div>
-          <p className="cinema-eyebrow">02 / PUT SOME TIME ASIDE</p>
-          <h2 id="booking-title">
-            Let’s map out
-            <br />
-            <em>the next move.</em>
-          </h2>
-          <p>
-            A 30-minute discovery call to discuss the problem, what you need and
-            whether I can help.
-          </p>
-        </div>
-        <div className="booking-facts">
-          <span>30 MINUTES</span>
-          <span>PROJECT / ROLE / COLLABORATION</span>
-          <p>
-            Choose an available time in the calendar. Check the displayed time
-            zone before confirming.
-          </p>
-          <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer">
-            Open booking page ↗
-          </a>
-        </div>
+        <p className="cinema-eyebrow">Put some time aside</p>
+        <h2 id="booking-title">
+          Let’s map out
+          <br />
+          <em>the next move.</em>
+        </h2>
+        <p>
+          A 30-minute discovery call to discuss the problem, what you need and
+          whether I can help.
+        </p>
+        <p>
+          Choose an available time in the calendar. Check the displayed time
+          zone before confirming.
+        </p>
       </div>
       {!visible && (
         <div className="booking-launch">
-          <div aria-hidden="true" className="calendar-symbol">
-            <span>LET’S TALK</span>
-            <b>30</b>
-            <small>MINUTES</small>
-          </div>
-          <div>
-            <h3>A little clarity goes a long way.</h3>
-            <p>
-              Bring the problem, the goal and any constraints. We’ll start
-              there.
-            </p>
-            <button
-              type="button"
-              className="btn-solid"
-              onClick={() => setVisible(true)}
-            >
-              Show available times <span aria-hidden="true">↗</span>
-            </button>
-          </div>
+          <h3>A little clarity goes a long way.</h3>
+          <p>
+            Bring the problem, the goal and any constraints. We’ll start there.
+          </p>
+          <button
+            type="button"
+            className="btn-solid"
+            onClick={() => setVisible(true)}
+          >
+            Show available times
+          </button>
         </div>
       )}
       <div className="booking-calendar" hidden={!visible}>
@@ -166,11 +149,11 @@ export function BookingSection() {
       <p className="booking-fallback">
         Prefer a separate window?{' '}
         <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer">
-          Book directly on Cal.com ↗
+          Book directly on Cal.com
         </a>{' '}
         ·{' '}
         <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">
-          Arrange a time on WhatsApp ↗
+          Arrange a time on WhatsApp
         </a>
       </p>
     </section>

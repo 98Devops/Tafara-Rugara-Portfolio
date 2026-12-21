@@ -2,8 +2,6 @@ import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
 import './cinematic.css';
-import './studio.css';
-import './showcase.css';
 import { StructuredData } from '@/components/StructuredData';
 import { generatePageMetadata } from '@/components/SEO';
 import ClientShell from '@/components/ClientShell';

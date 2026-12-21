@@ -4,7 +4,6 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { useMotionPreferences } from './MotionPreferences';
 import { ThemeToggle } from './ThemeProvider';
 import { NavigationItem } from '@/types';
 
@@ -19,8 +18,27 @@ const navigationItems: NavigationItem[] = [
 export function Navigation() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
+  const current = pathname.replace(/\/+$/, '') || '/';
   const reducedMotion = useReducedMotion();
-  const { paused } = useMotionPreferences();
+  const [primaryInView, setPrimaryInView] = useState(true);
+
+  /* One primary action on screen at a time: while a page's own primary button
+     is visible the call link stays quiet, and it takes over once none is. */
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return;
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      });
+      setPrimaryInView(visible.size > 0);
+    });
+    const buttons = document.querySelectorAll('main .btn-solid');
+    buttons.forEach(button => observer.observe(button));
+    if (buttons.length === 0) setPrimaryInView(false);
+    return () => observer.disconnect();
+  }, [pathname]);
 
   useEffect(() => {
     setIsMobileMenuOpen(false);
@@ -55,31 +73,25 @@ export function Navigation() {
           className="flex items-center justify-between"
           style={{ height: 60 }}
         >
-          {/* Monogram + name */}
           <Link
             href="/"
-            className="flex items-center gap-2.5 font-mono text-bone"
-            style={{ fontSize: '0.82rem', letterSpacing: '0.04em' }}
+            className="font-semibold text-bone"
             aria-label="Tafara Rugara – Home"
           >
-            <span className="live-dot" aria-hidden="true" />
-            <span className="hidden sm:inline">TAFARA RUGARA</span>
-            <span className="sm:hidden">TR</span>
+            Tafara Rugara
           </Link>
 
           {/* Desktop nav */}
           <div className="hidden items-center gap-7 lg:flex">
             {navigationItems.map(item => {
-              const isActive = pathname === item.href;
+              const isActive = current === item.href;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="font-mono transition-colors duration-150 hover:text-bone"
+                  className="text-sm transition-colors duration-150 hover:text-bone"
                   style={{
-                    fontSize: '0.74rem',
-                    letterSpacing: '0.06em',
                     color: isActive ? 'var(--bone)' : 'var(--bone-dim)',
                   }}
                   aria-current={isActive ? 'page' : undefined}
@@ -95,12 +107,11 @@ export function Navigation() {
             {/* CTA (kept out of the nav-items group) */}
             <Link
               href="/contact#book"
-              className="hidden rounded-sm border border-line-2 font-mono text-bone transition-colors duration-150 hover:border-ember hover:text-ember lg:inline-flex"
-              style={{
-                fontSize: '0.74rem',
-                letterSpacing: '0.06em',
-                padding: '0.5rem 1rem',
-              }}
+              className={
+                primaryInView
+                  ? 'nav-cta hidden lg:inline-flex'
+                  : 'nav-cta is-primary hidden lg:inline-flex'
+              }
             >
               Book a call
             </Link>
@@ -130,22 +141,20 @@ export function Navigation() {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: reducedMotion || paused ? 0 : 0.2 }}
+            transition={{ duration: reducedMotion ? 0 : 0.2 }}
             className="border-b border-line lg:hidden"
             style={{ background: 'var(--ink)' }}
           >
             <div className="wrap flex flex-col py-4">
               {navigationItems.map(item => {
-                const isActive = pathname === item.href;
+                const isActive = current === item.href;
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="py-3 font-mono transition-colors hover:text-bone"
+                    className="py-3 transition-colors hover:text-bone"
                     style={{
-                      fontSize: '0.82rem',
-                      letterSpacing: '0.05em',
                       color: isActive ? 'var(--bone)' : 'var(--bone-dim)',
                       borderLeft: isActive
                         ? '2px solid var(--ember)'
@@ -158,11 +167,7 @@ export function Navigation() {
                   </Link>
                 );
               })}
-              <Link
-                href="/contact"
-                className="mt-3 rounded-sm border border-line-2 py-3 text-center font-mono text-bone transition-colors hover:border-ember hover:text-ember"
-                style={{ fontSize: '0.78rem', letterSpacing: '0.06em' }}
-              >
+              <Link href="/contact" className="text-link ml-3 mt-3 self-start">
                 Book a call
               </Link>
             </div>

@@ -3,27 +3,47 @@
 @tailwind utilities;
 
 /* ─── Design Tokens — single source of truth ─────────────── */
+/* Text tokens pass WCAG AA on --ink, --surface and --surface-2 in both themes. */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --ink: #f6f1e8;
+  --surface: #efe8db;
+  --surface-2: #fffcf7;
+  --line: #dcd5c9;
+  --line-2: #b9b0a1;
+  --bone: #1f1d1a;
+  --bone-dim: #5c564d;
+  --bone-faint: #6c6357;
+  --ember: #b8441b;
+  --ember-hover: #96350f;
+  --on-accent: #fff6ee;
+  --danger: #a12b20;
+  --band: #1e5a3a;
+  --band-ink: #f1f5ee;
+  --band-dim: #dbe8dc;
+  --shadow-lift: 0 28px 50px -26px rgba(60, 40, 20, 0.45);
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ink: #141312;
+  --surface: #1c1a18;
+  --surface-2: #24211d;
+  --line: #38332d;
+  --line-2: #62584b;
+  --bone: #f3ede3;
+  --bone-dim: #bbb2a6;
+  --bone-faint: #aba194;
+  --ember: #f08454;
+  --ember-hover: #ffa579;
+  --on-accent: #201007;
+  --danger: #ffb1a1;
+  --band: #173f2b;
+  --band-ink: #f1f5ee;
+  --band-dim: #dbe8dc;
+  --shadow-lift: 0 30px 60px -28px rgba(0, 0, 0, 0.8);
+}
 :root {
-  /* surfaces — warm near-black */
-  --ink:        #14110D;
-  --surface:    #1B1712;
-  --surface-2:  #211C16;
-
-  /* lines */
-  --line:       #2C2620;
-  --line-2:     #3C342B;
-
-  /* text — all pass WCAG AA on --ink */
-  --bone:       #ECE6DB;
-  --bone-dim:   #ABA293;
-  --bone-faint: #7C7468;
-
-  /* accent — rationed */
-  --ember:      #E2672E;
-  --ember-soft: rgba(226, 103, 46, 0.10);
-
-  /* semantic */
-  --danger:     #E2672E;
+  --ember-soft: color-mix(in srgb, var(--ember) 10%, transparent);
 
   /* radius scale */
   --r-sm: 3px;
@@ -36,11 +56,12 @@
   --dur-base: 0.7s;
 
   /* layout */
-  --maxw: 1080px;
+  --maxw: 1200px;
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
 
   /* section rhythm */
   --section-pad: clamp(3rem, 7vw, 5rem);
+  --section-gap: clamp(5rem, 11vw, 9rem);
 
   /* font families (variables set by next/font in layout.tsx) */
   --font-display: var(--font-fraunces), Georgia, serif;
@@ -57,7 +78,7 @@
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
+  scroll-padding-top: 84px;
 }
 
 body {
@@ -103,9 +124,8 @@ body {
 /* ─── Buttons ────────────────────────────────────────────── */
 .btn-solid,
 .btn-ghost {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.04em;
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
   padding: 0.75rem 1.3rem;
   border-radius: var(--r-sm);
   display: inline-flex;
